@@ -1,4 +1,4 @@
-遥舵 RemoHelm 0.0.2｜快速上手
+遥舵 RemoHelm 0.0.3｜快速上手
 
 用小米蓝牙遥控器 2 / 2 Pro 控制 Mac，免费，无需注册或开通会员。
 适用于 Apple 芯片的 Mac，需 macOS 14 或更高版本。
@@ -22,7 +22,7 @@
 开发与维护 · Paul
 
 详细说明与常见问题
-https://github.com/dpbingnet/RemoHelm
+https://github.com/Paul-FDE/RemoHelm
 
 下载和手动更新
-https://github.com/dpbingnet/RemoHelm/releases/latest
+https://github.com/Paul-FDE/RemoHelm/releases/latest

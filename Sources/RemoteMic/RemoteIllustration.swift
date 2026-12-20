@@ -25,6 +25,10 @@ struct RemoteIllustration: View {
                 key("mic.fill", x:127, y:41, width:23, light:true)
                 key("", x:101, y:101, width:83)
                 key("", x:101, y:101, width:42)
+                glyph("chevron.up", x:101, y:73)
+                glyph("chevron.down", x:101, y:129)
+                glyph("chevron.left", x:73, y:101)
+                glyph("chevron.right", x:129, y:101)
                 key("chevron.left", x:82, y:160)
                 key("house", x:82, y:197)
                 key("line.3.horizontal", x:82, y:233)
@@ -44,9 +48,10 @@ struct RemoteIllustration: View {
 
     private func key(_ name:String, x:CGFloat, y:CGFloat, width:CGFloat=33,
                      height:CGFloat?=nil, light:Bool=false) -> some View {
-        Capsule().fill(LinearGradient(colors:light ? [.white,Color(white:0.80)] :
-            [Color(white:0.27),Color(white:0.11)],startPoint:.topLeading,endPoint:.bottomTrailing))
-            .overlay(Capsule().stroke(Color.black.opacity(light ? 0.4 : 0.9),lineWidth:1))
+        let outline = RoundedRectangle(cornerRadius: width / 2, style: .circular)
+        return outline.fill(light ? Color(white: 0.58) : Color(white: 0.055))
+            .overlay(outline.fill(LinearGradient(colors:light ? [.white,Color(white:0.80)] :
+            [Color(white:0.27),Color(white:0.11)],startPoint:.topLeading,endPoint:.bottomTrailing)).padding(1))
             .overlay {
                 if !name.isEmpty {
                     Image(systemName:name).font(.system(size:12,weight:.medium))

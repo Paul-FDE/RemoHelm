@@ -15,6 +15,19 @@ struct ClassicSettingsTests {
         }
     }
 
+    @Test func mappingFitsWindow() {
+        let layout = RemoteMappingLayout.self
+        let rows = layout.buttonPlacements
+        let left = rows.filter { $0.side == .left }.map { $0.targetY } + [layout.row(6)]
+        let right = [layout.voiceTargetY] + rows.filter { $0.side == .right }.map { $0.targetY }
+        #expect(left == right)
+        #expect(layout.canvasHeight + 28 <= 543)
+        #expect(layout.cardWidth(for: 799) * 2 + layout.remoteSize.width < 799)
+        for i in 1..<left.count {
+            #expect((left[i] - left[i-1]) * layout.canvasHeight >= layout.cardHeight + 6)
+        }
+    }
+
     @Test func lockAndPermissions() {
         #expect(MappingSelectionPolicy.selection(current:.back,activeButtons:[.ok],isLocked:true) == .back)
         #expect(MappingSelectionPolicy.selection(current:.back,activeButtons:[.ok],isLocked:false) == .ok)

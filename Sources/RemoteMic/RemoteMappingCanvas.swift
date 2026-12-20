@@ -16,27 +16,33 @@ struct RemoteMappingPlacement: Identifiable {
 }
 
 enum RemoteMappingLayout {
-    static let canvasHeight: CGFloat = 570
+    static let cardHeight: CGFloat = 62
+    static let rowStep: CGFloat = 72
+    static let canvasHeight = rowStep * 6 + cardHeight
+
+    static func row(_ index: Int) -> CGFloat {
+        (cardHeight / 2 + CGFloat(index) * rowStep) / canvasHeight
+    }
     static let remoteSize = CGSize(width: 202, height: 410)
     static let arrowCardGap: CGFloat = 7
 
     static let buttonPlacements: [RemoteMappingPlacement] = [
-        RemoteMappingPlacement(button: .power, side: .left, anchor: UnitPoint(x: 0.386, y: 0.099), targetY: 0.08),
-        RemoteMappingPlacement(button: .up, side: .left, anchor: UnitPoint(x: 0.502, y: 0.179), targetY: 0.23),
-        RemoteMappingPlacement(button: .left, side: .left, anchor: UnitPoint(x: 0.362, y: 0.246), targetY: 0.38),
-        RemoteMappingPlacement(button: .back, side: .left, anchor: UnitPoint(x: 0.406, y: 0.389), targetY: 0.53),
-        RemoteMappingPlacement(button: .home, side: .left, anchor: UnitPoint(x: 0.406, y: 0.479), targetY: 0.68),
-        RemoteMappingPlacement(button: .menu, side: .left, anchor: UnitPoint(x: 0.406, y: 0.569), targetY: 0.83),
-        RemoteMappingPlacement(button: .right, side: .right, anchor: UnitPoint(x: 0.638, y: 0.246), targetY: 0.215),
-        RemoteMappingPlacement(button: .ok, side: .right, anchor: UnitPoint(x: 0.502, y: 0.246), targetY: 0.36),
-        RemoteMappingPlacement(button: .down, side: .right, anchor: UnitPoint(x: 0.502, y: 0.317), targetY: 0.505),
-        RemoteMappingPlacement(button: .volumeUp, side: .right, anchor: UnitPoint(x: 0.604, y: 0.390), targetY: 0.65),
-        RemoteMappingPlacement(button: .volumeDown, side: .right, anchor: UnitPoint(x: 0.604, y: 0.480), targetY: 0.795),
-        RemoteMappingPlacement(button: .tv, side: .right, anchor: UnitPoint(x: 0.604, y: 0.569), targetY: 0.94),
+        RemoteMappingPlacement(button: .power, side: .left, anchor: UnitPoint(x: 0.386, y: 0.099), targetY: row(0)),
+        RemoteMappingPlacement(button: .up, side: .left, anchor: UnitPoint(x: 0.502, y: 0.179), targetY: row(1)),
+        RemoteMappingPlacement(button: .left, side: .left, anchor: UnitPoint(x: 0.362, y: 0.246), targetY: row(2)),
+        RemoteMappingPlacement(button: .back, side: .left, anchor: UnitPoint(x: 0.406, y: 0.389), targetY: row(3)),
+        RemoteMappingPlacement(button: .home, side: .left, anchor: UnitPoint(x: 0.406, y: 0.479), targetY: row(4)),
+        RemoteMappingPlacement(button: .menu, side: .left, anchor: UnitPoint(x: 0.406, y: 0.569), targetY: row(5)),
+        RemoteMappingPlacement(button: .right, side: .right, anchor: UnitPoint(x: 0.638, y: 0.246), targetY: row(1)),
+        RemoteMappingPlacement(button: .ok, side: .right, anchor: UnitPoint(x: 0.502, y: 0.246), targetY: row(2)),
+        RemoteMappingPlacement(button: .down, side: .right, anchor: UnitPoint(x: 0.502, y: 0.317), targetY: row(3)),
+        RemoteMappingPlacement(button: .volumeUp, side: .right, anchor: UnitPoint(x: 0.604, y: 0.390), targetY: row(4)),
+        RemoteMappingPlacement(button: .volumeDown, side: .right, anchor: UnitPoint(x: 0.604, y: 0.480), targetY: row(5)),
+        RemoteMappingPlacement(button: .tv, side: .right, anchor: UnitPoint(x: 0.604, y: 0.569), targetY: row(6)),
     ]
 
     static let voiceAnchor = UnitPoint(x: 0.630, y: 0.099)
-    static let voiceTargetY: CGFloat = 0.07
+    static let voiceTargetY = row(0)
 
     static func remotePoint(for anchor: UnitPoint, canvasWidth: CGFloat) -> CGPoint {
         let remoteOrigin = CGPoint(
@@ -94,6 +100,8 @@ struct RemoteMappingCanvas: View {
     @Binding var selectedButton: RemoteButton
     let activeButtons: Set<RemoteButton>
     let voiceActive: Bool
+    @Binding var selectionLocked: Bool
+    let openVoiceSettings: () -> Void
     let actionSummary: (RemoteButton, ButtonTrigger) -> String
     let onEdit: (RemoteButton, ButtonTrigger) -> Void
 
@@ -120,7 +128,23 @@ struct RemoteMappingCanvas: View {
                         )
                 }
 
-                voiceCard
+                Toggle(isOn: $selectionLocked) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("button_mapping.selection_lock").font(.headline)
+                        Text("button_mapping.selection_lock_hint_short")
+                            .font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .toggleStyle(.switch)
+                .controlSize(.small)
+                .help(localization.text("button_mapping.selection_lock_help"))
+                .padding(.horizontal, 12)
+                .frame(width: metrics.cardWidth, height: metrics.cardHeight)
+                .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
+                .position(x: metrics.cardCenterX(for: .left), y: RemoteMappingLayout.canvasHeight * RemoteMappingLayout.row(6))
+
+                Button(action: openVoiceSettings) { voiceCard }
+                    .buttonStyle(.plain)
                     .frame(width: metrics.cardWidth, height: metrics.cardHeight)
                     .position(
                         x: metrics.cardCenterX(for: .right),
@@ -163,6 +187,7 @@ struct RemoteMappingCanvas: View {
         selected: Bool,
         showsAnchor: Bool
     ) {
+        guard selected || showsAnchor else { return }
         let arrowTip = RemoteMappingLayout.arrowTip(cardEdge: end, side: side)
         let controls = RemoteMappingLayout.connectionControlPoints(
             start: start,
@@ -173,7 +198,7 @@ struct RemoteMappingCanvas: View {
         path.move(to: start)
         path.addCurve(to: arrowTip, control1: controls.start, control2: controls.end)
 
-        let color = selected ? Color.accentColor : Color.secondary.opacity(0.42)
+        let color = showsAnchor ? Color.orange : Color.accentColor
         context.stroke(
             path,
             with: .color(color),
@@ -183,10 +208,10 @@ struct RemoteMappingCanvas: View {
                 lineJoin: .round
             )
         )
-        if showsAnchor {
+        if showsAnchor || selected {
             context.fill(
                 Path(ellipseIn: CGRect(x: start.x - 4, y: start.y - 4, width: 8, height: 8)),
-                with: .color(Color.orange)
+                with: .color(color)
             )
         }
 
@@ -202,7 +227,7 @@ struct RemoteMappingCanvas: View {
     private func mappingCard(_ button: RemoteButton) -> some View {
         let selected = selectedButton == button
         let active = activeButtons.contains(button)
-        return VStack(alignment: .leading, spacing: 5) {
+        return VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 6) {
                 Image(systemName: symbol(for: button))
                     .frame(width: 14)
@@ -214,6 +239,8 @@ struct RemoteMappingCanvas: View {
 
             HStack(spacing: 4) {
                 ForEach(ButtonTrigger.allCases) { trigger in
+                    let action = actionSummary(button, trigger)
+                    let empty = action == localization.text("button_mapping.action.not_set")
                     Button {
                         selectedButton = button
                         onEdit(button, trigger)
@@ -222,24 +249,27 @@ struct RemoteMappingCanvas: View {
                             Text(trigger.displayName(using: localization))
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(.secondary)
-                            Text(actionSummary(button, trigger))
+                            Text(empty ? "—" : action)
+                                .accessibilityLabel(Text(action))
+                                .foregroundStyle(empty ? Color.secondary : Color.primary)
+                                .minimumScaleFactor(0.85)
                                 .font(.system(size: 12, weight: trigger == .singleClick ? .semibold : .regular))
                                 .lineLimit(1)
                                 .truncationMode(.tail)
                         }
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 5)
-                        .background(.quaternary, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                        .padding(.vertical, 2)
+                        .background(Color.primary.opacity(empty ? 0.035 : 0.08), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                     }
                     .buttonStyle(.plain)
                     .help(
-                        "\(button.displayName(using: localization)) · \(trigger.displayName(using: localization))"
+                        "\(button.displayName(using: localization)) · \(trigger.displayName(using: localization)) · \(action)"
                     )
                 }
             }
         }
         .padding(.horizontal, 9)
-        .padding(.vertical, 6)
+        .frame(height: RemoteMappingLayout.cardHeight)
         .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .onTapGesture { selectedButton = button }
         .background(
@@ -265,7 +295,7 @@ struct RemoteMappingCanvas: View {
     }
 
     private var voiceCard: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 6) {
                 Image(systemName: "mic.fill")
                     .frame(width: 14)
@@ -288,7 +318,7 @@ struct RemoteMappingCanvas: View {
                 .lineLimit(2)
         }
         .padding(.horizontal, 9)
-        .padding(.vertical, 6)
+        .frame(height: RemoteMappingLayout.cardHeight)
         .background(
             voiceActive ? Color.orange.opacity(0.12) : Color.primary.opacity(0.035),
             in: RoundedRectangle(cornerRadius: 10, style: .continuous)
@@ -320,7 +350,7 @@ struct RemoteMappingCanvas: View {
     private struct Metrics {
         let width: CGFloat
         let cardWidth: CGFloat
-        let cardHeight: CGFloat = 72
+        let cardHeight = RemoteMappingLayout.cardHeight
 
         init(width: CGFloat) {
             self.width = width

@@ -4,18 +4,18 @@
 
 用小米蓝牙遥控器控制 Mac。给普通按键分配单击、双击和长按动作，按住语音键把声音送到输入法。面向小米蓝牙遥控器 2 / 2 Pro，重点适配 RC003。免费使用，无需注册或开通会员。
 
-**[下载最新版本](https://github.com/dpbingnet/RemoHelm/releases/latest)** · [快速上手](docs/遥舵-快速上手.txt) · [使用说明](#开始使用) · [源码许可](LICENSE.md)
+**[下载最新版本](https://github.com/Paul-FDE/RemoHelm/releases/latest)** · [快速上手](docs/遥舵-快速上手.txt) · [使用说明](#开始使用) · [源码许可](LICENSE.md)
 
 ## 下载与安装
 
-适用于 Apple 芯片的 Mac，系统要求 macOS 14 或更高版本。点击屏幕左上角  → **关于本机**，确认“芯片”一栏为 Apple M 系列。0.0.2 恢复了 1.9.21 风格的侧栏、遥控器按键图和统计图表。实体遥控器和不同输入法的兼容性仍待验证。
+适用于 Apple 芯片的 Mac，系统要求 macOS 14 或更高版本。点击屏幕左上角  → **关于本机**，确认“芯片”一栏为 Apple M 系列。0.0.3 保留原有快捷键配置，按键页只突出当前操作的连线。语音触发键统一在「连接」页设置。实体遥控器和不同输入法的兼容性仍待验证。
 
-1. 打开 [GitHub 下载页](https://github.com/dpbingnet/RemoHelm/releases/latest)，向下翻到 **Assets**。如果文件列表折叠了，点击左侧的小三角。
-2. 核对仓库为 `dpbingnet/RemoHelm`，下载 **RemoHelm-0.0.2-macOS-arm64.zip**。压缩包内附《遥舵-快速上手.txt》。同名的 `.zip.sha256` 用于校验文件。两个 **Source code** 是源码。
+1. 打开 [GitHub 下载页](https://github.com/Paul-FDE/RemoHelm/releases/latest)，向下翻到 **Assets**。如果文件列表折叠了，点击左侧的小三角。
+2. 核对仓库为 `Paul-FDE/RemoHelm`，下载 **RemoHelm-0.0.3-macOS-arm64.zip**。压缩包内附《遥舵-快速上手.txt》。同名的 `.zip.sha256` 用于校验文件。两个 **Source code** 是源码。
 3. 如果要校验，在同一发布页下载对应的 `.zip.sha256`，将它和原始 ZIP 都放在“下载”文件夹，保持文件名不变。打开“终端”，运行下方命令。浏览器若已自动解压，请先保留或重新下载 ZIP。
 
 ```sh
-cd "$HOME/Downloads" && shasum -a 256 -c RemoHelm-0.0.2-macOS-arm64.zip.sha256
+cd "$HOME/Downloads" && shasum -a 256 -c RemoHelm-0.0.3-macOS-arm64.zip.sha256
 ```
 
 看到文件名后显示 `OK`，说明 ZIP 与发布的校验值一致。若提示找不到文件，请检查两个文件的名字和所在文件夹。**校验不符、来源不明，或系统明确提示含恶意软件、会损坏电脑、文件已损坏时，请停止安装。** 不要关闭系统安全检查。
@@ -36,7 +36,7 @@ cd "$HOME/Downloads" && shasum -a 256 -c RemoHelm-0.0.2-macOS-arm64.zip.sha256
 - **先尝试打开应用，再找按钮。** 按 [Apple 使用手册](https://support.apple.com/zh-cn/guide/mac-help/mh40617/mac)，按钮在尝试打开后的一小时内可用。超过时间时，再双击一次“应用程序”里的遥舵，返回系统设置重新查看。
 - **确认位置。** 返回“隐私与安全性”主页面，向下滚到“安全性”。“辅助功能”“输入监控”“蓝牙”是打开应用后的权限页，那里没有这个按钮。
 - **已经启动了。** 看一下菜单栏有没有遥舵图标。若能打开主窗口，无需再次放行。
-- **仍无按钮或按钮不可用。** 如果是单位管理的 Mac，请联系管理员。个人 Mac 请先核对系统版本、芯片、压缩包和提示原文。无法确认时停止安装，参阅 [Apple 安全说明与界面截图](https://support.apple.com/zh-cn/102445)，或到 [Issues](https://github.com/dpbingnet/RemoHelm/issues) 提交脱敏后的报错。请勿上传密码、个人设置或未遮挡的桌面截图。
+- **仍无按钮或按钮不可用。** 如果是单位管理的 Mac，请联系管理员。个人 Mac 请先核对系统版本、芯片、压缩包和提示原文。无法确认时停止安装，参阅 [Apple 安全说明与界面截图](https://support.apple.com/zh-cn/102445)，或到 [Issues](https://github.com/Paul-FDE/RemoHelm/issues) 提交脱敏后的报错。请勿上传密码、个人设置或未遮挡的桌面截图。
 
 ## 开始使用
 
@@ -66,6 +66,10 @@ cd "$HOME/Downloads" && shasum -a 256 -c RemoHelm-0.0.2-macOS-arm64.zip.sha256
 ### 3. 设置快捷键
 
 只用快捷键时，无需安装虚拟音频驱动。以单击确定键复制文字为例。
+
+![按键设置示例](docs/buttons-zh.png)
+
+使用系统原生按键时，可以保持自定义按键关闭。需要自己分配动作时，再按下列步骤授权。图中的短横线表示尚未分配动作。
 
 1. 点左侧 **按键**，打开 **启用自定义按键功能**。若看到权限提示，点 **前往权限页面**，按上一步授权。
 2. 在遥控器图右侧找到 **确定键**，点它下面的 **单击**。要设置其他操作，可以点同一行的 **双击** 或 **长按**。
@@ -99,7 +103,7 @@ bash tools/package.sh "$HOME/Downloads"
 
 ## 开源与致谢
 
-遥舵开发与维护 · [Paul](https://github.com/dpbingnet)
+遥舵开发与维护 · [Paul](https://github.com/Paul-FDE)
 
 本项目基于 [SayAll v1.9.21](https://github.com/HD838A/remote-mic-app/tree/v1.9.21) 独立修改，采用了 v2.0.22 的语音修饰键处理。感谢上游和 remote-bridge-hub 作者。图标由本项目代码独立绘制，未使用上游品牌图标或产品照片。本项目与小米及 SayAll 官方无隶属关系。
 

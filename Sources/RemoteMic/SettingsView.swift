@@ -564,6 +564,8 @@ struct SettingsView: View {
                             selectedButton: $selectedRemoteButton,
                             activeButtons: model.activeRemoteButtons,
                             voiceActive: model.isStreaming,
+                            selectionLocked: $isMappingSelectionLocked,
+                            openVoiceSettings: { selectedSection = .connection },
                             actionSummary: mappingActionSummary,
                             onEdit: { button, trigger in
                                 selectedRemoteButton = button
@@ -589,7 +591,8 @@ struct SettingsView: View {
 
                         mappingFooter
                     }
-                    .padding(22)
+                    .padding(.horizontal, 22)
+                    .padding(.vertical, 14)
                     .frame(maxWidth: .infinity, alignment: .topLeading)
                 }
                 .compatibilityScrollEdgeEffect()
@@ -686,20 +689,10 @@ struct SettingsView: View {
     }
 
     private var mappingFooter: some View {
-        GlassPanel {
-            VStack(alignment: .leading, spacing: 12) {
-                mappingHIDStatus
-                Divider()
-                mappingSelectionLockControl
-                Divider()
-                mappingVoiceKeyModeControl
-                Divider()
-                mappingVoiceFnTapControl
-                HStack {
-                    Spacer(minLength: 0)
-                    mappingRestoreDefaultsButton
-                }
-            }
+        HStack(spacing: 12) {
+            mappingHIDStatus
+            Spacer()
+            mappingRestoreDefaultsButton
         }
     }
 
@@ -711,19 +704,6 @@ struct SettingsView: View {
         .font(.system(size: 12))
         .foregroundStyle(.secondary)
         .lineLimit(2)
-    }
-
-    private var mappingSelectionLockControl: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Toggle("button_mapping.selection_lock", isOn: $isMappingSelectionLocked)
-                .font(.system(size: 12, weight: .medium))
-                .toggleStyle(.switch)
-            Text("button_mapping.selection_lock_hint_short")
-                .font(.system(size: 12))
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-        }
-        .help(localization.text("button_mapping.selection_lock_help"))
     }
 
     private var mappingVoiceKeyModeControl: some View {
@@ -1662,6 +1642,7 @@ struct SettingsView: View {
         case .arrowLeft: return "←"
         case .arrowRight: return "→"
         case .deleteBackward: return "⌫"
+        case .appSwitcher: return "⌘ Tab"
         case .volumeUp: return "+"
         case .volumeDown: return "−"
         case .volumeMute: return "Mute"

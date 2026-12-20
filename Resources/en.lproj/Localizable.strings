@@ -333,8 +333,8 @@
 "button_mapping.selection_lock_help" = "When enabled, pressing the physical remote will not switch the button being edited.";
 "button_mapping.selection_lock_hint_short" = "Keep the current item selected while using the remote.";
 "button_mapping.voice_button.title" = "Voice Button";
-"button_mapping.voice_button.fixed" = "Voice Trigger Key";
-"button_mapping.voice_button.detail" = "Hold to speak. Choose Fn, Command or Option under Connection.";
+"button_mapping.voice_button.fixed" = "Settings ›";
+"button_mapping.voice_button.detail" = "Hold to talk. Release to finish.";
 "button_mapping.action.not_set" = "Not Set";
 "button_mapping.single_click.help" = "Runs after one press. It waits briefly when a double-click action is set.";
 "button_mapping.double_click.effect" = "Single-click waits briefly to distinguish a double-click, and hold-to-repeat is disabled.";

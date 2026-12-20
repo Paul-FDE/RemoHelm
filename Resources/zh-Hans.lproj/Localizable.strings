@@ -333,8 +333,8 @@
 "button_mapping.selection_lock_help" = "开启后，操作实体遥控器不会切换正在编辑的按键。";
 "button_mapping.selection_lock_hint_short" = "按遥控器时保持当前编辑项。";
 "button_mapping.voice_button.title" = "语音键";
-"button_mapping.voice_button.fixed" = "语音触发键";
-"button_mapping.voice_button.detail" = "按住说话，松开结束。可在连接页设置 Fn、左右 Command 或 Option。";
+"button_mapping.voice_button.fixed" = "设置 ›";
+"button_mapping.voice_button.detail" = "按住说话，松开结束。";
 "button_mapping.action.not_set" = "未设置";
 "button_mapping.single_click.help" = "按一下立即执行；设置双击后会稍等片刻再确认。";
 "button_mapping.double_click.effect" = "单击会稍等片刻以区分双击；按住重复同时停用。";
