@@ -30,6 +30,9 @@ codesign --force --sign - --identifier net.dpbing.RemoHelm --timestamp=none "$ap
 codesign --verify --deep --strict "$app"
 version="$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
 name="RemoHelm-$version-macOS-$(uname -m).zip"
-ditto -c -k --norsrc --keepParent "$app" "$work/$name"
+mkdir "$work/Release"
+mv "$app" "$work/Release/RemoHelm.app"
+cp "docs/遥舵-快速上手.txt" "$work/Release/"
+ditto -c -k --norsrc "$work/Release" "$work/$name"
 mv "$work/$name" "$out/$name"
 (cd "$out" && shasum -a 256 "$name" > "$name.sha256" && cat "$name.sha256")

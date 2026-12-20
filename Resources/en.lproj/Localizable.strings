@@ -224,9 +224,9 @@
 "connection.voice_key.mode.fn" = "Fn/Globe";
 "connection.voice_key.mode.left_command" = "Left Command";
 "connection.voice_key.mode.right_command" = "Right Command";
-"connection.voice_key_mode.help" = "Fn/Globe is the default. Command modes require Accessibility permission and a target voice app that supports the corresponding standalone Left or Right Command hold; many apps merge both sides into a generic Command. Pressing another key while held may trigger a Command shortcut.";
-"connection.voice_key_mode.unverified" = "Command mode is not verified";
-"connection.voice_key_mode.unverified_detail" = "Configure the same Left or Right Command in the target voice tool and confirm a real dictated phrase. RemoHelm cannot read the tool's internal settings; switch back to Fn/Globe if no text appears.";
+"connection.voice_key_mode.help" = "Use Fn or choose the same left or right Command or Option key in your dictation app. Accessibility permission is needed for modifiers.";
+"connection.voice_key_mode.unverified" = "Test the selected key in your dictation app";
+"connection.voice_key_mode.unverified_detail" = "Use the same side in both apps. Switch to Fn if necessary.";
 "connection.voice_key_mode.command_permission" = "Command mode requires Accessibility permission";
 "connection.action.reconnect" = "Reconnect Now";
 "connection.phone.section_title" = "iPhone, Apple Watch, and Web";
@@ -334,7 +334,7 @@
 "button_mapping.selection_lock_hint_short" = "Keep the current item selected while using the remote.";
 "button_mapping.voice_button.title" = "Voice Button";
 "button_mapping.voice_button.fixed" = "Voice Trigger Key";
-"button_mapping.voice_button.detail" = "Hold to talk. Choose Fn/Globe, Left Command, or Right Command hold; this is separate from regular button actions.";
+"button_mapping.voice_button.detail" = "Hold to speak. Choose Fn, Command or Option under Connection.";
 "button_mapping.action.not_set" = "Not Set";
 "button_mapping.single_click.help" = "Runs after one press. It waits briefly when a double-click action is set.";
 "button_mapping.double_click.effect" = "Single-click waits briefly to distinguish a double-click, and hold-to-repeat is disabled.";

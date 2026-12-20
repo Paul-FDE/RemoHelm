@@ -1518,7 +1518,13 @@ final class AppSettings: ObservableObject {
         guard configuration.formatVersion == 1 else {
             throw AppConfigurationError.unsupportedVersion
         }
-        guard configuration.gainDB.isFinite, (0...24).contains(configuration.gainDB) else {
+        guard configuration.gainDB.isFinite, (0...24).contains(configuration.gainDB),
+              configuration.experimentalContinuousRecordingEnabled != true,
+              configuration.selectedAudioDeviceUID.isEmpty ||
+              ["MiRemoteV2ch_UID", "BlackHole2ch_UID"].contains(configuration.selectedAudioDeviceUID) ||
+              CoreAudioDeviceCatalog.outputDevices().contains(where: {
+                  $0.uid == configuration.selectedAudioDeviceUID && $0.isVoiceLoopback
+              }) else {
             throw AppConfigurationError.invalidValues
         }
         return configuration
